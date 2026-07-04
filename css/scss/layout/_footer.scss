@@ -1,0 +1,25 @@
+/* ==========================================================================
+   Pie de Página (Footer)
+   ========================================================================== */
+
+footer {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+  background: rgba(11, 15, 23, 0.4);
+
+  @include respond-to(tablet) {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    background: rgba(11, 15, 23, 0.2);
+  }
+
+  @include respond-to(desktop) {
+    margin: auto auto 0 250px;
+    max-width: 1000px;
+    width: calc(100% - 250px);
+  }
+}

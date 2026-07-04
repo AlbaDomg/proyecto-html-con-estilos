@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Tarjetas (fieldset) y Leyendas (legend)
+   ========================================================================== */
+
+fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  transition: var(--transition-smooth);
+  box-shadow: var(--card-shadow);
+  position: relative;
+
+  &:hover {
+    border-color: var(--border-color-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+  }
+
+  br {
+    display: none; /* Ocultamos los br decorativos redundantes dentro de tarjetas */
+  }
+
+  p + br + p {
+    margin-top: 12px;
+  }
+}
+
+legend {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--accent-gradient);
+  color: #000;
+  padding: 4px 14px;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0, 242, 254, 0.2);
+  margin-left: 0;
+}

@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Botones y Elementos de Acción
+   ========================================================================== */
+
+button,
+input[type="submit"] {
+  background: var(--accent-gradient);
+  color: #0b0f17;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 14px rgba(79, 172, 254, 0.2);
+  width: 100%;
+  margin-top: 12px;
+
+  @include respond-to(tablet) {
+    width: auto;
+    min-width: 200px;
+    margin-left: auto;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}

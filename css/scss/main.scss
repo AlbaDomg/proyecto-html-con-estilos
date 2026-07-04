@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* ==========================================================================
+   Arquitectura SASS 7-1
+   ========================================================================== */
+
+/* 1. Abstracts (Variables, Mixins) */
+@import 'abstracts/variables';
+@import 'abstracts/mixins';
+
+/* 2. Vendors (External Libraries) */
+@import 'vendors/normalize';
+
+/* 3. Base (Reset, Typography, Base styles, Utilities) */
+@import 'base/reset';
+@import 'base/base';
+@import 'base/typography';
+@import 'base/utilities';
+
+/* 4. Layout (Header, Footer, Grid) */
+@import 'layout/header';
+@import 'layout/footer';
+
+/* 5. Components (Buttons, Cards, Articles, Forms, Maps) */
+@import 'components/buttons';
+@import 'components/cards';
+@import 'components/articles';
+@import 'components/forms';
+@import 'components/maps';
+
+/* 6. Pages (Home / landing specific styles) */
+@import 'pages/home';
+
+/* 7. Themes */
+@import 'themes/theme';

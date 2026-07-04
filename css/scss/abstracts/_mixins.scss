@@ -1,0 +1,15 @@
+/* ==========================================================================
+   Mixins para Diseño Responsivo y Utilidades SASS
+   ========================================================================== */
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == tablet {
+    @media (min-width: 768px) { @content; }
+  }
+  @else if $breakpoint == desktop {
+    @media (min-width: 1024px) { @content; }
+  }
+  @else if $breakpoint == print {
+    @media print { @content; }
+  }
+}

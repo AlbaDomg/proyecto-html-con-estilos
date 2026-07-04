@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Estilos Base y Globales
+   ========================================================================== */
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 100%;
+  padding: 24px 16px;
+  margin: 0 auto;
+
+  @include respond-to(tablet) {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    max-width: calc(100% - 250px);
+    padding: 40px 32px;
+  }
+
+  @include respond-to(desktop) {
+    max-width: 1000px;
+    margin: 0 auto 0 250px;
+    padding: 60px 48px;
+    width: calc(100% - 250px);
+  }
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+
+  &:hover {
+    color: var(--accent-blue);
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  display: block;
+  margin: 16px auto;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+/* ==========================================================================
+   Listas por Defecto en Main
+   ========================================================================== */
+main ul:not(header ul) {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include respond-to(tablet) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  li a {
+    display: block;
+    padding: 16px 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    color: var(--text-primary);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    transition: var(--transition-smooth);
+
+    @include respond-to(tablet) {
+      padding: 20px;
+    }
+
+    &:hover {
+      border-color: var(--border-color-hover);
+      background: rgba(255, 255, 255, 0.03);
+      transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
+    }
+  }
+}
+
+/* ==========================================================================
+   Enlaces de Retroceso (Volver atrás)
+   ========================================================================== */
+main p a[href="index.html"],
+body > p a[href="index.html"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  border: 1px solid var(--border-color);
+  padding: 8px 20px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.02);
+  width: 100%;
+  transition: var(--transition-smooth);
+
+  @include respond-to(tablet) {
+    width: auto;
+    display: inline-flex;
+  }
+
+  &:hover {
+    color: var(--accent-cyan);
+    border-color: var(--border-color-hover);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: var(--card-shadow-hover);
+  }
+}
+
+body > p:has(a[href="index.html"]) {
+  @include respond-to(tablet) {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 0 32px;
+  }
+
+  @include respond-to(desktop) {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    max-width: 1000px;
+    margin: 0 auto 0 250px;
+    padding: 0 48px;
+  }
+}

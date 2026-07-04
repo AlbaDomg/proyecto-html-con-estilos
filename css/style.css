@@ -1,5 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap');
-
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+/* ==========================================================================
+   Arquitectura SASS 7-1
+   ========================================================================== */
+/* 1. Abstracts (Variables, Mixins) */
 /* ==========================================================================
    Variables y Sistema de Diseño (Temática Dark Tech Premium)
    ========================================================================== */
@@ -9,28 +13,337 @@
   --bg-surface: rgba(17, 24, 39, 0.6);
   --border-color: rgba(255, 255, 255, 0.08);
   --border-color-hover: rgba(0, 242, 254, 0.4);
-  
   --text-primary: #f3f4f6;
   --text-secondary: #9ca3af;
   --text-muted: #6b7280;
-  
   --accent-cyan: #00f2fe;
   --accent-blue: #4facfe;
   --accent-gradient: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-  
   --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
   --card-shadow-hover: 0 15px 35px -5px rgba(0, 242, 254, 0.15);
-  
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
 }
 
 /* ==========================================================================
-   Resets Básicos y Estilos Globales
+   Mixins para Diseño Responsivo y Utilidades SASS
+   ========================================================================== */
+/* 2. Vendors (External Libraries) */
+/*! normalize.css v8.0.1 | MIT License | github.com/necolas/normalize.css */
+/* Document
+   ========================================================================== */
+/**
+ * 1. Correct the line height in all browsers.
+ * 2. Prevent adjustments of font size after orientation changes in iOS.
+ */
+html {
+  line-height: 1.15; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+}
+
+/* Sections
+   ========================================================================== */
+/**
+ * Remove the margin in all browsers.
+ */
+body {
+  margin: 0;
+}
+
+/**
+ * Render the `main` element consistently in IE.
+ */
+main {
+  display: block;
+}
+
+/**
+ * Correct the font size and margin on `h1` elements within `section` and
+ * `article` contexts in Chrome, Firefox, and Safari.
+ */
+h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+
+/* Grouping content
+   ========================================================================== */
+/**
+ * 1. Add the correct box sizing in Firefox.
+ * 2. Show the overflow in Edge and IE.
+ */
+hr {
+  box-sizing: content-box; /* 1 */
+  height: 0; /* 1 */
+  overflow: visible; /* 2 */
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+pre {
+  font-family: monospace, monospace; /* 1 */
+  font-size: 1em; /* 2 */
+}
+
+/* Text-level semantics
+   ========================================================================== */
+/**
+ * Remove the gray background on active links in IE 10.
+ */
+a {
+  background-color: transparent;
+}
+
+/**
+ * 1. Remove the bottom border in Chrome 57-
+ * 2. Add the correct text decoration in Chrome, Edge, IE, Opera, and Safari.
+ */
+abbr[title] {
+  border-bottom: none; /* 1 */
+  text-decoration: underline; /* 2 */
+  text-decoration: underline dotted; /* 2 */
+}
+
+/**
+ * Add the correct font weight in Chrome, Edge, and Safari.
+ */
+b,
+strong {
+  font-weight: bolder;
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+code,
+kbd,
+samp {
+  font-family: monospace, monospace; /* 1 */
+  font-size: 1em; /* 2 */
+}
+
+/**
+ * Add the correct font size in all browsers.
+ */
+small {
+  font-size: 80%;
+}
+
+/**
+ * Prevent `sub` and `sup` elements from affecting the line height in
+ * all browsers.
+ */
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/* Embedded content
+   ========================================================================== */
+/**
+ * Remove the border on images inside links in IE 10.
+ */
+img {
+  border-style: none;
+}
+
+/* Forms
+   ========================================================================== */
+/**
+ * 1. Change the font styles in all browsers.
+ * 2. Remove the margin in Firefox and Safari.
+ */
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  line-height: 1.15; /* 1 */
+  margin: 0; /* 2 */
+}
+
+/**
+ * Show the overflow in IE.
+ * 1. Show the overflow in Edge.
+ */
+button,
+input { /* 1 */
+  overflow: visible;
+}
+
+/**
+ * Remove the inheritance of text transform in Edge, Firefox, and IE.
+ * 1. Remove the inheritance of text transform in Firefox.
+ */
+button,
+select { /* 1 */
+  text-transform: none;
+}
+
+/**
+ * Correct the inability to style clickable types in iOS and Safari.
+ */
+button,
+[type=button],
+[type=reset],
+[type=submit] {
+  -webkit-appearance: button;
+}
+
+/**
+ * Remove the inner border and padding in Firefox.
+ */
+button::-moz-focus-inner,
+[type=button]::-moz-focus-inner,
+[type=reset]::-moz-focus-inner,
+[type=submit]::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}
+
+/**
+ * Restore the focus styles unset by the previous rule.
+ */
+button:-moz-focusring,
+[type=button]:-moz-focusring,
+[type=reset]:-moz-focusring,
+[type=submit]:-moz-focusring {
+  outline: 1px dotted ButtonText;
+}
+
+/**
+ * Correct the padding in Firefox.
+ */
+fieldset {
+  padding: 0.35em 0.75em 0.625em;
+}
+
+/**
+ * 1. Correct the text wrapping in Edge and IE.
+ * 2. Correct the color inheritance from `fieldset` elements in IE.
+ * 3. Remove the padding so developers are not caught out when they zero out
+ *    `fieldset` elements in all browsers.
+ */
+legend {
+  box-sizing: border-box; /* 1 */
+  color: inherit; /* 2 */
+  display: table; /* 1 */
+  max-width: 100%; /* 1 */
+  padding: 0; /* 3 */
+  white-space: normal; /* 1 */
+}
+
+/**
+ * Add the correct vertical alignment in Chrome, Firefox, and Opera.
+ */
+progress {
+  vertical-align: baseline;
+}
+
+/**
+ * Remove the default vertical scrollbar in IE 10+.
+ */
+textarea {
+  overflow: auto;
+}
+
+/**
+ * 1. Add the correct box sizing in IE 10.
+ * 2. Remove the padding in IE 10.
+ */
+[type=checkbox],
+[type=radio] {
+  box-sizing: border-box; /* 1 */
+  padding: 0; /* 2 */
+}
+
+/**
+ * Correct the cursor style of increment and decrement buttons in Chrome.
+ */
+[type=number]::-webkit-inner-spin-button,
+[type=number]::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/**
+ * 1. Correct the odd appearance in Chrome and Safari.
+ * 2. Correct the outline style in Safari.
+ */
+[type=search] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/**
+ * Remove the inner padding in Chrome and Safari on macOS.
+ */
+[type=search]::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/**
+ * 1. Correct the inability to style clickable types in iOS and Safari.
+ * 2. Change font properties to `inherit` in Safari.
+ */
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/* Interactive
+   ========================================================================== */
+/*
+ * Add the correct display in Edge, IE 10+, and Firefox.
+ */
+details {
+  display: block;
+}
+
+/*
+ * Add the correct display in all browsers.
+ */
+summary {
+  display: list-item;
+}
+
+/* Misc
+   ========================================================================== */
+/**
+ * Add the correct display in IE 10+.
+ */
+template {
+  display: none;
+}
+
+/**
+ * Add the correct display in IE 10.
+ */
+[hidden] {
+  display: none;
+}
+
+/* 3. Base (Reset, Typography, Base styles, Utilities) */
+/* ==========================================================================
+   Resets Básicos
    ========================================================================== */
 * {
   box-sizing: border-box;
@@ -38,6 +351,9 @@
   padding: 0;
 }
 
+/* ==========================================================================
+   Estilos Base y Globales
+   ========================================================================== */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -55,7 +371,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Contenedor principal de contenido */
 main {
   flex: 1;
   width: 100%;
@@ -63,21 +378,34 @@ main {
   padding: 24px 16px;
   margin: 0 auto;
 }
+@media (min-width: 768px) {
+  main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    max-width: calc(100% - 250px);
+    padding: 40px 32px;
+  }
+}
+@media (min-width: 1024px) {
+  main {
+    max-width: 1000px;
+    margin: 0 auto 0 250px;
+    padding: 60px 48px;
+    width: calc(100% - 250px);
+  }
+}
 
-/* Enlaces globales */
 a {
   color: var(--accent-cyan);
   text-decoration: none;
   font-weight: 500;
   transition: var(--transition-smooth);
 }
-
 a:hover {
   color: var(--accent-blue);
   text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
 }
 
-/* Imágenes */
 img {
   max-width: 100%;
   height: auto;
@@ -88,41 +416,15 @@ img {
   box-shadow: var(--card-shadow);
 }
 
-/* Encabezados */
-h1 {
-  font-size: 1.8rem;
-  font-weight: 800;
-  margin-bottom: 24px;
-  background: var(--accent-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-align: center;
-  letter-spacing: -0.02em;
-}
-
-h2 {
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin: 32px 0 16px 0;
-  color: var(--text-primary);
-  border-left: 4px solid var(--accent-cyan);
-  padding-left: 12px;
-}
-
-h3 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-}
-
 p {
   color: var(--text-secondary);
   font-size: 1rem;
   margin-bottom: 16px;
 }
 
-/* Listas por defecto en main */
+/* ==========================================================================
+   Listas por Defecto en Main
+   ========================================================================== */
 main ul:not(header ul) {
   list-style: none;
   padding: 0;
@@ -131,7 +433,18 @@ main ul:not(header ul) {
   flex-direction: column;
   gap: 12px;
 }
-
+@media (min-width: 768px) {
+  main ul:not(header ul) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+@media (min-width: 1024px) {
+  main ul:not(header ul) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 main ul:not(header ul) li a {
   display: block;
   padding: 16px 20px;
@@ -144,8 +457,13 @@ main ul:not(header ul) li a {
   -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--card-shadow);
   text-align: center;
+  transition: var(--transition-smooth);
 }
-
+@media (min-width: 768px) {
+  main ul:not(header ul) li a {
+    padding: 20px;
+  }
+}
 main ul:not(header ul) li a:hover {
   border-color: var(--border-color-hover);
   background: rgba(255, 255, 255, 0.03);
@@ -153,7 +471,9 @@ main ul:not(header ul) li a:hover {
   box-shadow: var(--card-shadow-hover);
 }
 
-/* Enlace de retroceso */
+/* ==========================================================================
+   Enlaces de Retroceso (Volver atrás)
+   ========================================================================== */
 main p a[href="index.html"],
 body > p a[href="index.html"] {
   display: inline-flex;
@@ -168,8 +488,15 @@ body > p a[href="index.html"] {
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.02);
   width: 100%;
+  transition: var(--transition-smooth);
 }
-
+@media (min-width: 768px) {
+  main p a[href="index.html"],
+  body > p a[href="index.html"] {
+    width: auto;
+    display: inline-flex;
+  }
+}
 main p a[href="index.html"]:hover,
 body > p a[href="index.html"]:hover {
   color: var(--accent-cyan);
@@ -178,421 +505,14 @@ body > p a[href="index.html"]:hover {
   box-shadow: var(--card-shadow-hover);
 }
 
-/* ==========================================================================
-   Estructura de Cabecera (Header / Navegación Móvil)
-   ========================================================================== */
-header {
-  background: rgba(11, 15, 23, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border-color);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  width: 100%;
-}
-
-header ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 8px;
-  list-style: none;
-}
-
-header li {
-  margin: 0;
-}
-
-header a {
-  display: inline-block;
-  padding: 6px 10px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  transition: var(--transition-smooth);
-}
-
-header a:hover {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.05);
-  border-color: var(--border-color);
-}
-
-/* ==========================================================================
-   Tarjetas (fieldset) y Leyendas (legend)
-   ========================================================================== */
-fieldset {
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 24px 20px;
-  margin-bottom: 24px;
-  transition: var(--transition-smooth);
-  box-shadow: var(--card-shadow);
-  position: relative;
-}
-
-fieldset:hover {
-  border-color: var(--border-color-hover);
-  box-shadow: var(--card-shadow-hover);
-}
-
-legend {
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: var(--accent-gradient);
-  color: #000;
-  padding: 4px 14px;
-  border-radius: 30px;
-  box-shadow: 0 4px 10px rgba(0, 242, 254, 0.2);
-  margin-left: 0;
-}
-
-fieldset p {
-  font-size: 0.95rem;
-  margin-bottom: 0;
-}
-
-fieldset br {
-  display: none; /* Ocultamos los br decorativos redundantes dentro de tarjetas */
-}
-
-fieldset p + br + p {
-  margin-top: 12px;
-}
-
-/* ==========================================================================
-   Artículos de Noticias / Cursos
-   ========================================================================== */
-article {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 20px;
-  margin-bottom: 20px;
-  transition: var(--transition-smooth);
-}
-
-article:hover {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: var(--border-color-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--card-shadow-hover);
-}
-
-article h3 {
-  line-height: 1.4;
-  margin-bottom: 12px;
-}
-
-article img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  margin: 12px 0;
-  border-radius: var(--radius-sm);
-}
-
-article nav p {
-  font-size: 0.95rem !important;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-/* ==========================================================================
-   Formularios y Elementos de Entrada
-   ========================================================================== */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  margin-top: 16px;
-}
-
-form p {
-  margin-bottom: 0;
-}
-
-/* Formularios cortos (como Login) */
-form:has(h2) {
-  max-width: 400px;
-  margin: 32px auto;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-color);
-  padding: 32px 24px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--card-shadow);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  display: flex;
-  flex-direction: column;
-}
-
-form:has(h2) h2 {
-  text-align: center;
-  border-left: none;
-  padding-left: 0;
-  margin-top: 0;
-  margin-bottom: 24px;
-}
-
-label {
-  display: block;
-  font-size: 0.9rem;
-  font-weight: 600;
-  margin-bottom: 6px;
-  color: var(--text-secondary);
-}
-
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="tel"],
-input[type="url"],
-input[type="date"],
-select,
-textarea {
-  width: 100%;
-  padding: 12px 14px;
-  background: rgba(17, 24, 39, 0.8);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  transition: var(--transition-smooth);
-  outline: none;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.15);
-  background: rgba(17, 24, 39, 0.95);
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: var(--text-muted);
-}
-
-input[type="file"] {
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px dashed var(--border-color);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  width: 100%;
-  color: var(--text-secondary);
-}
-
-input[type="file"]:hover {
-  border-color: var(--accent-cyan);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-button,
-input[type="submit"] {
-  background: var(--accent-gradient);
-  color: #0b0f17;
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 14px 28px;
-  border: none;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: var(--transition-smooth);
-  box-shadow: 0 4px 14px rgba(79, 172, 254, 0.2);
-  width: 100%;
-  margin-top: 12px;
-}
-
-button:hover,
-input[type="submit"]:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
-}
-
-button:active,
-input[type="submit"]:active {
-  transform: translateY(0);
-}
-
-/* Estilo para el iframe de mapas */
-iframe {
-  width: 100% !important;
-  border-radius: var(--radius-md) !important;
-  border: 1px solid var(--border-color) !important;
-  box-shadow: var(--card-shadow) !important;
-}
-
-/* ==========================================================================
-   Página de Inicio / Landing Específico (Sin Header)
-   ========================================================================== */
-body:not(:has(header)) main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 80vh;
-  max-width: 500px;
-  margin: auto;
-  text-align: center;
-}
-
-body:not(:has(header)) main img {
-  margin-bottom: 20px;
-  filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.3));
-}
-
-body:not(:has(header)) main h1 {
-  font-size: 2.2rem;
-}
-
-/* ==========================================================================
-   Media Queries: Vista Tablet (Pantallas desde 768px)
-   ========================================================================== */
 @media (min-width: 768px) {
-  header {
-    width: 250px;
-    height: 100vh;
-    position: fixed;
-    top: 0;
-    left: 0;
-    border-right: 1px solid var(--border-color);
-    border-bottom: none;
-    overflow-y: auto;
-    background: rgba(11, 15, 23, 0.95);
-  }
-
-  header ul {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 10px;
-    padding: 40px 16px;
-  }
-
-  header a {
-    display: block;
-    width: 100%;
-    padding: 10px 16px;
-    font-size: 0.9rem;
-    text-align: left;
-  }
-
-  main {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    max-width: calc(100% - 250px);
-    padding: 40px 32px;
-  }
-
-  footer {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    background: rgba(11, 15, 23, 0.2);
-  }
-
-  h1 {
-    font-size: 2.4rem;
-    margin-bottom: 32px;
-  }
-
-  h2 {
-    font-size: 1.7rem;
-    margin: 40px 0 20px 0;
-  }
-
-  /* Redireccionar enlace de atrás */
-  main p a[href="index.html"],
-  body > p a[href="index.html"] {
-    width: auto;
-    display: inline-flex;
-  }
-
   body > p:has(a[href="index.html"]) {
     margin-left: 250px;
     width: calc(100% - 250px);
     padding: 0 32px;
   }
-
-  /* Listas en main estilo rejilla de 2 columnas */
-  main ul:not(header ul) {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-
-  main ul:not(header ul) li a {
-    padding: 20px;
-  }
-
-  /* Estructura de Formularios en dos columnas */
-  form {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-
-  form p {
-    grid-column: span 1;
-  }
-
-  /* Campos de formulario que ocupan ancho completo */
-  form p.full-width,
-  form p:has(textarea),
-  form p:has(input[type="submit"]),
-  form p:has(button),
-  form fieldset {
-    grid-column: span 2;
-  }
-
-  button,
-  input[type="submit"] {
-    width: auto;
-    min-width: 200px;
-    margin-left: auto;
-  }
-
-  /* Profesores y noticias en rejilla */
-  .teachers-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
 }
-
-/* ==========================================================================
-   Media Queries: Vista Escritorio (Pantallas desde 1024px)
-   ========================================================================== */
 @media (min-width: 1024px) {
-  main {
-    max-width: 1000px;
-    margin: 0 auto 0 250px;
-    padding: 60px 48px;
-    width: calc(100% - 250px);
-  }
-
-  footer {
-    margin: auto auto 0 250px;
-    max-width: 1000px;
-    width: calc(100% - 250px);
-  }
-
   body > p:has(a[href="index.html"]) {
     margin-left: 250px;
     width: calc(100% - 250px);
@@ -600,33 +520,53 @@ body:not(:has(header)) main h1 {
     margin: 0 auto 0 250px;
     padding: 0 48px;
   }
-
-  h1 {
-    font-size: 2.8rem;
-  }
-
-  /* Rejillas más amplias en desktop */
-  main ul:not(header ul) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  form {
-    max-width: 800px;
-    margin: 24px auto;
-  }
 }
 
 /* ==========================================================================
-   Pie de Página (Footer)
+   Tipografía y Encabezados
    ========================================================================== */
-footer {
+h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   text-align: center;
-  padding: 32px 16px;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  border-top: 1px solid var(--border-color);
-  margin-top: auto;
-  background: rgba(11, 15, 23, 0.4);
+  letter-spacing: -0.02em;
+}
+@media (min-width: 768px) {
+  h1 {
+    font-size: 2.4rem;
+    margin-bottom: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 2.8rem;
+  }
+}
+
+h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 32px 0 16px 0;
+  color: var(--text-primary);
+  border-left: 4px solid var(--accent-cyan);
+  padding-left: 12px;
+}
+@media (min-width: 768px) {
+  h2 {
+    font-size: 1.7rem;
+    margin: 40px 0 20px 0;
+  }
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 12px;
 }
 
 /* ==========================================================================
@@ -648,9 +588,7 @@ footer {
   white-space: nowrap;
   width: 1px;
 }
-
-.visually-hidden.focusable:active,
-.visually-hidden.focusable:focus {
+.visually-hidden.focusable:active, .visually-hidden.focusable:focus {
   clip: auto;
   height: auto;
   margin: 0;
@@ -664,62 +602,404 @@ footer {
   visibility: hidden;
 }
 
-.clearfix::before,
-.clearfix::after {
+.clearfix::before, .clearfix::after {
   content: "";
   display: table;
 }
-
 .clearfix::after {
   clear: both;
 }
 
+/* 4. Layout (Header, Footer, Grid) */
 /* ==========================================================================
-   Estilos de Impresión
+   Estructura de Cabecera (Header / Navegación Móvil y Lateral)
    ========================================================================== */
-@media print {
-  *,
-  *::before,
-  *::after {
-    background: #fff !important;
-    color: #000 !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-
-  a,
-  a:visited {
-    text-decoration: underline;
-  }
-
-  a[href]::after {
-    content: " (" attr(href) ")";
-  }
-
-  pre {
-    white-space: pre-wrap !important;
-  }
-
-  pre,
-  blockquote {
-    border: 1px solid #999;
-    page-break-inside: avoid;
-  }
-
-  tr,
-  img {
-    page-break-inside: avoid;
-  }
-
-  p,
-  h2,
-  h3 {
-    orphans: 3;
-    widows: 3;
-  }
-
-  h2,
-  h3 {
-    page-break-after: avoid;
+header {
+  background: rgba(11, 15, 23, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  header {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-right: 1px solid var(--border-color);
+    border-bottom: none;
+    overflow-y: auto;
+    background: rgba(11, 15, 23, 0.95);
   }
 }
+header ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 8px;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  header ul {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 40px 16px;
+  }
+}
+header li {
+  margin: 0;
+}
+header a {
+  display: inline-block;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: var(--transition-smooth);
+}
+@media (min-width: 768px) {
+  header a {
+    display: block;
+    width: 100%;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    text-align: left;
+  }
+}
+header a:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-color);
+}
+
+/* ==========================================================================
+   Pie de Página (Footer)
+   ========================================================================== */
+footer {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+  background: rgba(11, 15, 23, 0.4);
+}
+@media (min-width: 768px) {
+  footer {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    background: rgba(11, 15, 23, 0.2);
+  }
+}
+@media (min-width: 1024px) {
+  footer {
+    margin: auto auto 0 250px;
+    max-width: 1000px;
+    width: calc(100% - 250px);
+  }
+}
+
+/* 5. Components (Buttons, Cards, Articles, Forms, Maps) */
+/* ==========================================================================
+   Botones y Elementos de Acción
+   ========================================================================== */
+button,
+input[type=submit] {
+  background: var(--accent-gradient);
+  color: #0b0f17;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 14px rgba(79, 172, 254, 0.2);
+  width: 100%;
+  margin-top: 12px;
+}
+@media (min-width: 768px) {
+  button,
+  input[type=submit] {
+    width: auto;
+    min-width: 200px;
+    margin-left: auto;
+  }
+}
+button:hover,
+input[type=submit]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4);
+}
+button:active,
+input[type=submit]:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Tarjetas (fieldset) y Leyendas (legend)
+   ========================================================================== */
+fieldset {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  transition: var(--transition-smooth);
+  box-shadow: var(--card-shadow);
+  position: relative;
+}
+fieldset:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+fieldset p {
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+fieldset br {
+  display: none; /* Ocultamos los br decorativos redundantes dentro de tarjetas */
+}
+fieldset p + br + p {
+  margin-top: 12px;
+}
+
+legend {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--accent-gradient);
+  color: #000;
+  padding: 4px 14px;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0, 242, 254, 0.2);
+  margin-left: 0;
+}
+
+/* ==========================================================================
+   Artículos de Noticias / Cursos
+   ========================================================================== */
+article {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 20px;
+  transition: var(--transition-smooth);
+}
+article:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--border-color-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+article h3 {
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+article img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  margin: 12px 0;
+  border-radius: var(--radius-sm);
+}
+article nav p {
+  font-size: 0.95rem !important;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .teachers-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ==========================================================================
+   Formularios y Elementos de Entrada
+   ========================================================================== */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  margin-top: 16px;
+}
+@media (min-width: 768px) {
+  form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  form {
+    max-width: 800px;
+    margin: 24px auto;
+  }
+}
+form p {
+  margin-bottom: 0;
+}
+@media (min-width: 768px) {
+  form p {
+    grid-column: span 1;
+  }
+}
+@media (min-width: 768px) {
+  form p.full-width, form p:has(textarea), form p:has(input[type=submit]), form p:has(button) {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 768px) {
+  form fieldset {
+    grid-column: span 2;
+  }
+}
+form {
+  /* Formularios cortos (como Login) */
+}
+form:has(h2) {
+  max-width: 400px;
+  margin: 32px auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 32px 24px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+}
+form:has(h2) h2 {
+  text-align: center;
+  border-left: none;
+  padding-left: 0;
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+}
+
+input[type=text],
+input[type=email],
+input[type=password],
+input[type=tel],
+input[type=url],
+input[type=date],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(17, 24, 39, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+  outline: none;
+}
+input[type=text]:focus,
+input[type=email]:focus,
+input[type=password]:focus,
+input[type=tel]:focus,
+input[type=url]:focus,
+input[type=date]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.15);
+  background: rgba(17, 24, 39, 0.95);
+}
+input[type=text]::placeholder,
+input[type=email]::placeholder,
+input[type=password]::placeholder,
+input[type=tel]::placeholder,
+input[type=url]::placeholder,
+input[type=date]::placeholder,
+select::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input[type=file] {
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  width: 100%;
+  color: var(--text-secondary);
+}
+input[type=file]:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ==========================================================================
+   Estilo para el Iframe de Mapas
+   ========================================================================== */
+iframe {
+  width: 100% !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* 6. Pages (Home / landing specific styles) */
+/* ==========================================================================
+   Página de Inicio / Landing Específica (Sin Header)
+   ========================================================================== */
+body:not(:has(header)) main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  max-width: 500px;
+  margin: auto;
+  text-align: center;
+}
+body:not(:has(header)) main img {
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px rgba(0, 242, 254, 0.3));
+}
+body:not(:has(header)) main h1 {
+  font-size: 2.2rem;
+}
+
+/* 7. Themes */
+/* ==========================================================================
+   Temas visuales (vacío por defecto, listo para futuras extensiones)
+   ========================================================================== */

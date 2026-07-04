@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Estilo para el Iframe de Mapas
+   ========================================================================== */
+
+iframe {
+  width: 100% !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--card-shadow) !important;
+}
